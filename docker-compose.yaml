@@ -1,0 +1,51 @@
+services:
+  qwen4-server:
+    image: ghcr.io/ggml-org/llama.cpp:server-cuda
+    container_name: qwen4-llama-server
+    restart: unless-stopped
+    mem_limit: 32g
+    memswap_limit: 32g
+    # ports:
+    #   - "8080:8080"
+    volumes:
+      # - /srv/models/qwen4:/models
+      - ${BIND_VOLUMES}/vllm_node/models/unsloth1/Qwen4-35B-A3B-GGUF:/models
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    command: >
+      -m /models/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf
+      --lora /models/Qwen4-35B-A3B-langleak-fix-LoRA-v1.0-F16.gguf,/models/qwen4-35b-a3b-multilingual-fix.gguf
+      --alias qwen4-35b-a3b
+      --host 0.0.0.0
+      --port 8080
+      --load-mode mmap
+      --lazy-mode on
+      -ngl 99
+      -ot "per_layer_token_embd=CPU"
+      -cmoe
+      --moe-cache-mib 3200
+      --moe-cache-cpu-share 0.25
+      -np 4
+      -c 32768
+      --kv-unified
+      -fa on
+      --cache-type-k q8_0
+      --cache-type-v q8_0
+      --cont-batching
+      --jinja
+      --reasoning-format deepseek
+      --metrics
+
+    networks:
+      vllm_network:
+    
+networks:
+  vllm_network:
+    name: vllm_network
+    driver: bridge
+    external: true
