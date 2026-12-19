@@ -1,6 +1,6 @@
 services:
   qwen4-server:
-    image: ghcr.io/ggml-org/llama.cpp:server-cuda
+    image: ghcr.io/ggml-org/llama.cpp:server-cuda12
     container_name: qwen4-llama-server
     restart: unless-stopped
     mem_limit: 32g
