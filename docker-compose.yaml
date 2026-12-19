@@ -9,7 +9,7 @@ services:
     #   - "8080:8080"
     volumes:
       # - /srv/models/qwen4:/models
-      - ${BIND_VOLUMES}/vllm_node/models/unsloth1/Qwen4-35B-A3B-GGUF:/models
+      - ${BIND_VOLUMES}/vllm_node/models/unsloth1:/models:ro
     deploy:
       resources:
         reservations:
@@ -18,8 +18,8 @@ services:
               count: 1
               capabilities: [gpu]
     command: >
-      -m /models/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf
-      --lora /models/Qwen4-35B-A3B-langleak-fix-LoRA-v1.0-F16.gguf,/models/qwen4-35b-a3b-multilingual-fix.gguf
+      -m /models/Qwen4-35B-A3B-GGUF/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf
+      --lora /models/Qwen4-35B-A3B-langleak-fix-LoRA/Qwen4-35B-A3B-langleak-fix-LoRA-v1.0-F16.gguf,/models/Qwen4-35B-A3B-Multilingual-Fix-LoRA/qwen4-35b-a3b-multilingual-fix.gguf
       --alias qwen4-35b-a3b
       --host 0.0.0.0
       --port 8080
