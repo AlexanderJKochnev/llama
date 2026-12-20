@@ -5,8 +5,8 @@ services:
     restart: unless-stopped
     mem_limit: 32g
     memswap_limit: 32g
-    ports:
-      - "8080:8080"
+    # ports:
+    #   - "8080:8080"
     volumes:
       # - /srv/models/qwen4:/models
       - ${BIND_VOLUMES}/vllm_node/models/unsloth1:/models:ro
@@ -28,10 +28,10 @@ services:
       -ngl 99
       -ot "per_layer_token_embd=CPU"
       -cmoe
-      --moe-cache-mib 3200
+      --moe-cache-mib 5000
       --moe-cache-cpu-share 0.25
       -np 4
-      -c 32768
+      -c 65536
       --kv-unified
       -fa on
       --cache-type-k q8_0
@@ -43,6 +43,7 @@ services:
 
     networks:
       vllm_network:
+        ipv4_address: ${IP_VLLM}
     
 networks:
   vllm_network:
